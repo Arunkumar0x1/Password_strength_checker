@@ -1,0 +1,121 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Password Strength Analyzer</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero__visual" aria-hidden="true">
+          <div class="lock-body">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+        <div>
+          <p class="eyebrow">Security Tool</p>
+          <h1 id="page-title">Password Strength Analyzer</h1>
+          <p class="hero__copy">
+            Evaluate password length, complexity, uniqueness, entropy, reuse risk, and breach
+            exposure. Password analysis stays privacy-focused and simple.
+          </p>
+        </div>
+      </section>
+
+      <section class="analyzer" aria-label="Password analyzer">
+        <div class="input-panel">
+          <label for="password">Enter password</label>
+          <div class="password-field">
+            <input
+              id="password"
+              type="password"
+              autocomplete="new-password"
+              placeholder="Type a password to analyze"
+            />
+            <button id="togglePassword" type="button" aria-label="Show password">Show</button>
+          </div>
+          <p class="privacy-note">
+            Password analysis runs locally in your browser. Reuse prevention stores only a
+            SHA-256 hash if you choose to remember a password. Breach checks send only the first
+            five SHA-1 hash characters to Have I Been Pwned, never the password.
+          </p>
+        </div>
+
+        <div class="score-card" aria-live="polite">
+          <div class="score-card__header">
+            <span id="ratingLabel">Waiting</span>
+            <strong id="scoreLabel">0/100</strong>
+          </div>
+          <div class="meter" aria-hidden="true">
+            <div id="meterFill" class="meter__fill"></div>
+          </div>
+        </div>
+
+        <div class="metric-grid">
+          <section class="metric-card">
+            <span>Entropy</span>
+            <strong id="entropyLabel">0 bits</strong>
+            <p id="entropyHelp">More bits means more possible combinations.</p>
+          </section>
+
+          <section class="metric-card">
+            <span>Estimated Crack Time</span>
+            <strong id="crackTimeLabel">Waiting</strong>
+            <p>Based on a high-speed offline brute-force estimate.</p>
+          </section>
+
+          <section class="metric-card">
+            <span>Reuse Check</span>
+            <strong id="reuseLabel">Not checked</strong>
+            <p id="reuseHelp">Remember a password hash to warn about future reuse.</p>
+          </section>
+
+          <section class="metric-card">
+            <span>Breach Check</span>
+            <strong id="breachLabel">Not checked</strong>
+            <p id="breachHelp">Uses Have I Been Pwned k-anonymity when online.</p>
+          </section>
+        </div>
+
+        <section class="panel breakdown-panel">
+          <h2>Score Breakdown</h2>
+          <div id="breakdownList" class="breakdown-list"></div>
+        </section>
+
+        <div class="grid">
+          <section class="panel">
+            <h2>Checks</h2>
+            <ul id="checksList" class="checks-list"></ul>
+          </section>
+
+          <section class="panel">
+            <h2>Suggestions</h2>
+            <ul id="suggestionsList" class="suggestions-list"></ul>
+          </section>
+        </div>
+
+        <section class="panel generated-panel">
+          <div>
+            <h2>Stronger Passphrase Alternative</h2>
+            <p id="alternativeText">Type a password to generate a safer alternative.</p>
+          </div>
+          <div class="button-row">
+            <button id="rememberPassword" type="button" disabled>Remember Hash</button>
+            <button id="copyAlternative" type="button" disabled>Copy</button>
+          </div>
+        </section>
+
+        <section class="panel learning-panel">
+          <h2>Learning Tips</h2>
+          <ul id="tipsList"></ul>
+        </section>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
